@@ -1,37 +1,26 @@
-# data_extract
+# **Command Lines**
 
-## CSV to DuckDB
+- Create python env. with the name: .venv
+python -m venv .venv
 
-Create and activate the project virtual environment, then install the dependency:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
-
-Put current CSV files in `data/raw/` and legacy CSV files in `data/legacy/`.
-Run the ingestion pipeline to create `data/northwind.duckdb` and load all
-files into the `raw` schema. Legacy tables are named with the `legacy_` prefix
-(for example, `raw.legacy_orders`):
-
-```bash
+python
+# Run these every time for CODESPACES
+python -m venv .venv # create python env.
+source .venv/bin/activate #activate python env
+pip install -r requirements.txt #
 python scripts/data_extract.py
-```
+print('Hello World')
 
-You can also run the steps separately:
+## dbt models
+
+The dbt project is in the repository root. Activate the virtual environment
+and install the dependencies before running dbt:
 
 ```bash
-python scripts/create_duckdb.py
+source .venv/bin/activate
+pip install -r requirements.txt
 python scripts/load_raw.py
+dbt debug
+dbt run
+dbt test
 ```
-
-Run a query (results are printed as CSV):
-
-```bash
-python scripts/query.py "SELECT * FROM raw.orders LIMIT 5"
-```
-
-Use `--source-dir`, `--legacy-dir`, and `--database` to override the default
-paths. CSV values are loaded as strings so the raw tables preserve the source
-data.
